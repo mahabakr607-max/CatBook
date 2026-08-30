@@ -1,59 +1,120 @@
-# MediaApp
+# 🐱 CatBook
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+**CatBook** is a social media web application built with Angular, designed for cat lovers to share posts, interact with the community, and manage their profiles.
 
-## Development server
+## ✨ Features
 
-To start a local development server, run:
+* 🔐 User Login & Authentication
+* 🏠 Home / Posts Feed
+* 📝 Create New Posts
+* 🗑️ Delete Posts
+* ❤️ Like & Unlike Posts
+* 💬 Add & View Comments
+* 🔎 Search Posts, Users & Topics
+* ↗️ Share Posts with a generated link
+* 📋 Copy Post Links
+* 👤 User Profile
+* ✏️ Edit Profile Information
+* 📊 Profile Activity Statistics
+* 📱 Responsive Design
+* 🐾 Cat-themed modern UI
+
+## 🛠️ Technologies
+
+* **Angular 22**
+* **TypeScript**
+* **HTML5**
+* **CSS3**
+* **Angular Router**
+* **Angular Forms**
+* **Local Storage**
+* **Angular Services & Components**
+
+## 📂 Project Structure
+
+```text
+src/
+├── app/
+│   ├── components/
+│   │   ├── navbar/
+│   │   ├── footer/
+│   │   ├── posts/
+│   │   ├── profile/
+│   │   └── ...
+│   │
+│   ├── services/
+│   ├── models/
+│   ├── guards/
+│   └── ...
+│
+├── assets/
+└── styles.css
+```
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mahabakr607-max/CatBook.git
+```
+
+### 2. Navigate to the project
+
+```bash
+cd CatBook
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Run the development server
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 5. Open the application
 
-## Code scaffolding
+Visit:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🖥️ Build
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+To create a production build:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The compiled application will be generated inside the `dist/` directory.
 
-## Running unit tests
+## 🎯 Project Goal
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+CatBook was created as a practical Angular project to demonstrate:
 
-```bash
-ng test
-```
+* Component-based architecture
+* Angular routing
+* Services
+* Authentication and route guards
+* Forms and two-way data binding
+* CRUD operations
+* User interaction
+* Responsive UI design
 
-## Running end-to-end tests
+## 👩‍💻 Author
 
-For end-to-end (e2e) testing, run:
+**Maha Bakr**
 
-```bash
-ng e2e
-```
+GitHub:
+https://github.com/mahabakr607-max
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+🐾 **Made with Angular & lots of cat love ❤️**
