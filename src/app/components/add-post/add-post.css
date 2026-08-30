@@ -1,0 +1,507 @@
+.add-post-page {
+  min-height: calc(100vh - 70px);
+  padding: 45px 20px;
+  background: linear-gradient(135deg, #fff8f3 0%, #f8f5ff 100%);
+}
+
+.add-post-wrapper {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.header-icon {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 20px;
+  font-size: 32px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+.page-header h2 {
+  margin: 0 0 5px;
+  font-size: 30px;
+  color: #29263d;
+}
+
+.page-header p {
+  margin: 0;
+  color: #777386;
+  font-size: 15px;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.create-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 25px;
+  align-items: start;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.form-card,
+.preview-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 12px 35px rgba(50, 40, 80, 0.08);
+  border: 1px solid rgba(120, 100, 150, 0.08);
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label,
+.emoji-section > label,
+.media-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #363247;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 2px solid #eeeaf2;
+  background: #faf9fc;
+  border-radius: 13px;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #302c3d;
+  outline: none;
+  transition: 0.25s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #9b7ede;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(155, 126, 222, 0.10);
+}
+
+.form-group textarea {
+  min-height: 155px;
+  resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #aaa5b4;
+}
+
+/* =========================
+   TEXTAREA FOOTER
+========================= */
+
+.textarea-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  color: #aaa5b4;
+  font-size: 12px;
+}
+
+/* =========================
+   ERRORS
+========================= */
+
+.error {
+  margin-top: 7px;
+  color: #e25555;
+  font-size: 13px;
+}
+
+/* =========================
+   EMOJI
+========================= */
+
+.emoji-section {
+  margin-bottom: 25px;
+}
+
+.emoji-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.emoji-list button {
+  width: 42px;
+  height: 38px;
+  border: 1px solid #eee8f5;
+  border-radius: 10px;
+  background: #faf8fd;
+  font-size: 19px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.emoji-list button:hover {
+  transform: translateY(-3px);
+  background: #f1ebff;
+}
+
+/* =========================
+   MEDIA UPLOAD
+========================= */
+
+.media-section {
+  margin-bottom: 25px;
+}
+
+.media-label {
+  margin-bottom: 10px;
+}
+
+.media-upload {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  background: #faf9fc;
+  border: 2px dashed #ddd6ed;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.media-upload:hover {
+  background: #f5f1ff;
+  border-color: #9b7ede;
+  transform: translateY(-1px);
+}
+
+.upload-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0ebff;
+  border-radius: 12px;
+  font-size: 21px;
+}
+
+.upload-text {
+  flex: 1;
+}
+
+.upload-text strong {
+  display: block;
+  color: #393449;
+  font-size: 13px;
+}
+
+.upload-text small {
+  display: block;
+  margin-top: 3px;
+  color: #9993a5;
+  font-size: 11px;
+}
+
+.upload-arrow {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #8e6bd1;
+  color: white;
+  border-radius: 9px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* =========================
+   MEDIA PREVIEW
+========================= */
+
+.media-preview {
+  position: relative;
+  margin-top: 13px;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid #eeeaf2;
+  background: #f5f3f8;
+}
+
+.media-preview img {
+  width: 100%;
+  max-height: 280px;
+  display: block;
+  object-fit: cover;
+}
+
+.remove-media {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(35, 30, 45, 0.75);
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.remove-media:hover {
+  background: #d94b55;
+  transform: scale(1.05);
+}
+
+/* =========================
+   FORM ACTIONS
+========================= */
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.cancel-btn,
+.publish-btn {
+  flex: 1;
+  height: 48px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.cancel-btn {
+  border: 1px solid #e5e0eb;
+  background: white;
+  color: #686274;
+}
+
+.cancel-btn:hover {
+  background: #f7f5f9;
+}
+
+.publish-btn {
+  border: none;
+  background: linear-gradient(135deg, #8e6bd1, #b18be8);
+  color: white;
+  box-shadow: 0 7px 18px rgba(142, 107, 209, 0.25);
+}
+
+.publish-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(142, 107, 209, 0.32);
+}
+
+.publish-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================
+   PREVIEW CARD
+========================= */
+
+.preview-card {
+  position: sticky;
+  top: 90px;
+}
+
+.preview-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eeeaf2;
+  margin-bottom: 20px;
+}
+
+.preview-heading > span {
+  font-size: 25px;
+}
+
+.preview-heading h3 {
+  margin: 0 0 3px;
+  color: #302c3d;
+  font-size: 18px;
+}
+
+.preview-heading p {
+  margin: 0;
+  color: #9993a5;
+  font-size: 12px;
+}
+
+/* =========================
+   POST PREVIEW
+========================= */
+
+.post-preview {
+  border: 1px solid #eeeaf2;
+  border-radius: 17px;
+  overflow: hidden;
+  background: white;
+}
+
+.preview-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 16px;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1ebff;
+  border-radius: 50%;
+  font-size: 21px;
+}
+
+.preview-user strong {
+  display: block;
+  color: #363247;
+  font-size: 13px;
+}
+
+.preview-user small {
+  display: block;
+  margin-top: 3px;
+  color: #aaa5b4;
+  font-size: 11px;
+}
+
+.preview-content {
+  padding: 0 16px 18px;
+}
+
+.preview-content h4 {
+  margin: 0 0 8px;
+  color: #302c3d;
+  font-size: 18px;
+  word-break: break-word;
+}
+
+.preview-content p {
+  margin: 0;
+  color: #625d6d;
+  line-height: 1.6;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+/* =========================
+   PREVIEW IMAGE
+========================= */
+
+.preview-image {
+  width: 100%;
+  max-height: 300px;
+  margin-top: 15px;
+  display: block;
+  object-fit: cover;
+  border-radius: 13px;
+}
+
+/* =========================
+   PREVIEW ACTIONS
+========================= */
+
+.preview-actions {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #eeeaf2;
+  padding: 13px 8px;
+  color: #777181;
+  font-size: 12px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 850px) {
+
+  .create-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-card {
+    position: static;
+  }
+}
+
+@media (max-width: 550px) {
+
+  .add-post-page {
+    padding: 25px 12px;
+  }
+
+  .form-card,
+  .preview-card {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .page-header h2 {
+    font-size: 24px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .media-upload {
+    padding: 12px;
+  }
+
+  .upload-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .upload-text strong {
+    font-size: 12px;
+  }
+
+  .preview-image {
+    max-height: 220px;
+  }
+}
+

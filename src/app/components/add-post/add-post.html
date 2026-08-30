@@ -1,0 +1,409 @@
+
+<div class="add-post-page">
+
+  <div class="add-post-wrapper">
+
+    <!-- Header -->
+    <div class="page-header">
+
+      <div class="header-icon">
+        🐱
+      </div>
+
+      <div>
+        <h2>Create a New Post</h2>
+
+        <p>
+          Share something with the CatBook community ✨
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="create-layout">
+
+
+      <!-- =========================
+           FORM CARD
+      ========================== -->
+
+      <div class="form-card">
+
+        <form
+          #postForm="ngForm"
+          (ngSubmit)="addPost(postForm)"
+        >
+
+
+          <!-- TITLE -->
+
+          <div class="form-group">
+
+            <label for="title">
+
+              <span>📝</span>
+
+              Post Title
+
+            </label>
+
+            <input
+              type="text"
+              id="title"
+              name="title"
+              ngModel
+              required
+              minlength="3"
+              #title="ngModel"
+              placeholder="Give your post a catchy title..."
+            >
+
+            <div
+              class="error"
+              *ngIf="title.invalid && title.touched"
+            >
+
+              <span *ngIf="title.errors?.['required']">
+                Title is required.
+              </span>
+
+              <span *ngIf="title.errors?.['minlength']">
+                Title must be at least 3 characters.
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- CONTENT -->
+
+          <div class="form-group">
+
+            <label for="content">
+
+              <span>💬</span>
+
+              What's on your mind?
+
+            </label>
+
+            <textarea
+              id="content"
+              name="content"
+              ngModel
+              required
+              minlength="5"
+              #content="ngModel"
+              placeholder="Tell the CatBook community something..."
+            ></textarea>
+
+            <div class="textarea-footer">
+
+              <span>
+                ✨ Be creative!
+              </span>
+
+              <span>
+                {{ content.value?.length || 0 }} characters
+              </span>
+
+            </div>
+
+            <div
+              class="error"
+              *ngIf="content.invalid && content.touched"
+            >
+
+              <span *ngIf="content.errors?.['required']">
+                Content is required.
+              </span>
+
+              <span *ngIf="content.errors?.['minlength']">
+                Content must be at least 5 characters.
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- =========================
+               IMPORT MEDIA
+          ========================== -->
+
+          <div class="media-section">
+
+            <label class="media-label">
+
+              <span>📸</span>
+
+              Add Media
+
+            </label>
+
+
+            <label
+              class="media-upload"
+              for="mediaInput"
+            >
+
+              <div class="upload-icon">
+                📷
+              </div>
+
+              <div class="upload-text">
+
+                <strong>
+                  Import Media
+                </strong>
+
+                <small>
+                  Choose an image from your device
+                </small>
+
+              </div>
+
+              <span class="upload-arrow">
+                +
+              </span>
+
+            </label>
+
+
+            <input
+              id="mediaInput"
+              type="file"
+              accept="image/*"
+              hidden
+              (change)="onFileSelected($event)"
+            >
+
+
+            <!-- IMAGE PREVIEW -->
+
+            <div
+              class="media-preview"
+              *ngIf="selectedImage"
+            >
+
+              <img
+                [src]="selectedImage"
+                alt="Selected media"
+              >
+
+              <button
+                type="button"
+                class="remove-media"
+                (click)="removeImage()"
+                title="Remove image"
+              >
+                ✕
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- =========================
+               EMOJI
+          ========================== -->
+
+          <div class="emoji-section">
+
+            <label>
+
+              <span>😊</span>
+
+              Add some personality
+
+            </label>
+
+            <div class="emoji-list">
+
+              <button
+                type="button"
+                (click)="content.control.setValue((content.value || '') + ' 🐱')"
+              >
+                🐱
+              </button>
+
+              <button
+                type="button"
+                (click)="content.control.setValue((content.value || '') + ' ❤️')"
+              >
+                ❤️
+              </button>
+
+              <button
+                type="button"
+                (click)="content.control.setValue((content.value || '') + ' 😻')"
+              >
+                😻
+              </button>
+
+              <button
+                type="button"
+                (click)="content.control.setValue((content.value || '') + ' 🐾')"
+              >
+                🐾
+              </button>
+
+              <button
+                type="button"
+                (click)="content.control.setValue((content.value || '') + ' ✨')"
+              >
+                ✨
+              </button>
+
+              <button
+                type="button"
+                (click)="content.control.setValue((content.value || '') + ' 😂')"
+              >
+                😂
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- BUTTONS -->
+
+          <div class="form-actions">
+
+            <button
+              type="button"
+              class="cancel-btn"
+              (click)="router.navigate(['/posts'])"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="publish-btn"
+              [disabled]="postForm.invalid"
+            >
+
+              <span>🚀</span>
+
+              Publish Post
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- =========================
+           LIVE PREVIEW
+      ========================== -->
+
+      <div class="preview-card">
+
+        <div class="preview-heading">
+
+          <span>👀</span>
+
+          <div>
+
+            <h3>
+              Live Preview
+            </h3>
+
+            <p>
+              See how your post will look
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="post-preview">
+
+
+          <!-- USER -->
+
+          <div class="preview-user">
+
+            <div class="avatar">
+              🐱
+            </div>
+
+            <div>
+
+              <strong>
+                CatBook User
+              </strong>
+
+              <small>
+                Just now · 🌎
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <!-- CONTENT -->
+
+          <div class="preview-content">
+
+            <h4>
+              {{ title.value || 'Your post title' }}
+            </h4>
+
+            <p>
+              {{ content.value || 'Your post content will appear here...' }}
+            </p>
+
+
+            <!-- PREVIEW IMAGE -->
+
+            <img
+              *ngIf="selectedImage"
+              class="preview-image"
+              [src]="selectedImage"
+              alt="Post preview"
+            >
+
+          </div>
+
+
+          <!-- ACTIONS -->
+
+          <div class="preview-actions">
+
+            <span>
+              ♡ Like
+            </span>
+
+            <span>
+              💬 Comment
+            </span>
+
+            <span>
+              ↗ Share
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+```
+
+

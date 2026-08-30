@@ -1,0 +1,408 @@
+<div class="posts-page">
+
+  <div class="posts-container">
+
+<!-- User Header -->
+<app-user-data></app-user-data>
+
+<!-- Feed Header -->
+<div class="feed-header">
+
+  <div class="feed-title">
+
+    <span class="feed-label">
+      CATBOOK COMMUNITY
+    </span>
+
+    <h1>
+      What's happening? 🐱
+    </h1>
+
+    <p>
+      Share your moments and connect with the community.
+    </p>
+
+  </div>
+
+  <a
+    routerLink="/add-post"
+    class="create-post-btn"
+  >
+    <span>＋</span>
+    Create Post
+  </a>
+
+</div>
+
+<!-- Search -->
+<div class="search-box">
+
+  <span class="search-icon">
+    🔎
+  </span>
+
+  <input
+    type="text"
+    [(ngModel)]="searchText"
+    (input)="searchPosts()"
+    placeholder="Search posts, people or topics..."
+  >
+
+  <button
+    *ngIf="searchText"
+    type="button"
+    class="clear-search"
+    (click)="searchText = ''; searchPosts()"
+  >
+    ✕
+  </button>
+
+</div>
+
+<!-- Results Info -->
+<div
+  class="results-info"
+  *ngIf="searchText"
+>
+
+  Showing
+
+  <strong>
+    {{ filteredPosts.length }}
+  </strong>
+
+  result<span *ngIf="filteredPosts.length !== 1">s</span>
+
+  for "{{ searchText }}"
+
+</div>
+
+<!-- POSTS -->
+<div
+  class="post-card"
+  *ngFor="let post of filteredPosts"
+>
+
+  <!-- Post Header -->
+  <div class="post-header">
+
+    <div class="post-user">
+
+      <img
+        [src]="post.user.profileImage"
+        [alt]="post.user.name"
+      >
+
+      <div class="user-info">
+
+        <h3>
+          {{ post.user.name }}
+        </h3>
+
+      </div>
+
+    </div>
+
+    <button
+      class="delete-button"
+      type="button"
+      (click)="deletePost(post.id)"
+      title="Delete post"
+    >
+      🗑️
+    </button>
+
+  </div>
+
+  <!-- Content -->
+  <div class="post-content">
+
+    <h2>
+      {{ post.title }}
+    </h2>
+
+    <p>
+      {{ post.content }}
+    </p>
+
+    <img
+      *ngIf="post.image"
+      class="post-image"
+      [src]="post.image"
+      alt="Post image"
+    >
+
+  </div>
+
+  <!-- Actions -->
+  <div class="post-actions">
+
+    <!-- Like -->
+    <button
+      class="action-btn like-btn"
+      type="button"
+      [class.liked]="likedPosts[post.id]"
+      (click)="toggleLike(post.id)"
+    >
+
+      <span>
+        {{ likedPosts[post.id] ? '❤️' : '🤍' }}
+      </span>
+
+      Like
+
+      <strong>
+        {{ likeCount[post.id] || 0 }}
+      </strong>
+
+    </button>
+
+    <!-- Comment -->
+    <button
+      class="action-btn"
+      type="button"
+    >
+
+      💬 Comment
+
+      <strong>
+        {{ post.comments.length }}
+      </strong>
+
+    </button>
+
+    <!-- Share -->
+    <button
+      type="button"
+      class="action-btn share-btn"
+      (click)="sharePost(post)"
+    >
+      ↗️ Share
+    </button>
+
+  </div>
+
+  <!-- Comments -->
+  <div class="comments-section">
+
+    <div class="comments-title">
+
+      <h3>
+        Comments
+      </h3>
+
+      <span>
+        {{ post.comments.length }}
+      </span>
+
+    </div>
+
+    <!-- Existing Comments -->
+    <div
+      class="comment"
+      *ngFor="let comment of post.comments"
+    >
+
+      <img
+        [src]="comment.user.profileImage"
+        [alt]="comment.user.name"
+      >
+
+      <div class="comment-content">
+
+        <strong>
+          {{ comment.user.name }}
+        </strong>
+
+        <p>
+          {{ comment.text }}
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Add Comment -->
+    <div class="add-comment">
+
+      <div class="comment-input-wrapper">
+
+        <span>
+          💬
+        </span>
+
+        <input
+          type="text"
+          placeholder="Write a comment..."
+          [(ngModel)]="commentText[post.id]"
+          (keyup.enter)="addComment(post.id)"
+        >
+
+      </div>
+
+      <button
+        type="button"
+        (click)="addComment(post.id)"
+      >
+        Send
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- No Search Results -->
+<div
+  class="empty-state"
+  *ngIf="filteredPosts.length === 0 && searchText"
+>
+
+  <div class="empty-icon">
+    🔎
+  </div>
+
+  <h2>
+    No posts found
+  </h2>
+
+  <p>
+    We couldn't find anything matching
+    "{{ searchText }}".
+  </p>
+
+  <button
+    type="button"
+    (click)="searchText = ''; searchPosts()"
+  >
+    Show All Posts
+  </button>
+
+</div>
+
+<!-- No Posts -->
+<div
+  class="empty-state"
+  *ngIf="posts.length === 0 && !searchText"
+>
+
+  <div class="empty-icon">
+    🐾
+  </div>
+
+  <h2>
+    No posts yet
+  </h2>
+
+  <p>
+    Be the first one to share something with the community.
+  </p>
+
+  <a routerLink="/add-post">
+    Create your first post
+  </a>
+
+</div>
+```
+
+  </div>
+
+</div>
+
+<!-- =========================
+     SHARE MODAL
+========================= -->
+
+<div
+  class="share-overlay"
+  *ngIf="showShareModal"
+  (click)="closeShareModal()"
+>
+
+  <div
+    class="share-modal"
+    (click)="$event.stopPropagation()"
+  >
+
+<!-- Close -->
+<button
+  type="button"
+  class="share-close"
+  (click)="closeShareModal()"
+>
+  ✕
+</button>
+
+<!-- Icon -->
+<div class="share-icon">
+  ↗️
+</div>
+
+<h2>
+  Share Post
+</h2>
+
+<p>
+  Share this post with your friends or copy the link.
+</p>
+
+<!-- Selected Post -->
+<div
+  class="share-post-info"
+  *ngIf="selectedPost"
+>
+
+  <strong>
+    {{ selectedPost.title }}
+  </strong>
+
+  <span>
+    {{ selectedPost.content }}
+  </span>
+
+</div>
+
+<!-- Link -->
+<div class="share-link-box">
+
+  <input
+    type="text"
+    [value]="shareLink"
+    readonly
+  >
+
+  <button
+    type="button"
+    (click)="copyShareLink()"
+  >
+    {{ copied ? '✓ Copied' : 'Copy Link' }}
+  </button>
+
+</div>
+
+<!-- Copied Message -->
+<div
+  class="copied-message"
+  *ngIf="copied"
+>
+  Link copied successfully! 📋
+</div>
+
+<!-- Done -->
+<button
+  type="button"
+  class="share-done-btn"
+  (click)="closeShareModal()"
+>
+  Done
+</button>
+
+
+  </div>
+
+</div>
+
+
+
+

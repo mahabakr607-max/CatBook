@@ -1,0 +1,188 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+```
+<!-- Brand -->
+<div class="brand">
+
+  <div class="brand-icon">
+    🐱
+  </div>
+
+  <div>
+    <h1>CatBook</h1>
+    <span>Connect. Share. Purr. 🐾</span>
+  </div>
+
+</div>
+
+
+<!-- Welcome -->
+<div class="welcome">
+
+  <h2>Welcome back! 👋</h2>
+
+  <p>
+    Sign in to continue to your CatBook community.
+  </p>
+
+</div>
+
+
+<!-- Login Form -->
+<form
+  [formGroup]="loginForm"
+  (ngSubmit)="login()"
+>
+
+  <!-- Email -->
+  <div class="form-group">
+
+    <label for="email">
+      Email Address
+    </label>
+
+    <div class="input-wrapper">
+
+      <span class="input-icon">
+        ✉️
+      </span>
+
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="Enter your email"
+      >
+
+    </div>
+
+    <div
+      class="error"
+      *ngIf="
+        loginForm.get('email')?.invalid &&
+        loginForm.get('email')?.touched
+      "
+    >
+
+      <span
+        *ngIf="
+          loginForm.get('email')?.errors?.['required']
+        "
+      >
+        Email is required.
+      </span>
+
+      <span
+        *ngIf="
+          loginForm.get('email')?.errors?.['email']
+        "
+      >
+        Please enter a valid email.
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <!-- Password -->
+  <div class="form-group">
+
+    <label for="password">
+      Password
+    </label>
+
+    <div class="input-wrapper">
+
+      <span class="input-icon">
+        🔒
+      </span>
+
+      <input
+        id="password"
+        [type]="showPassword ? 'text' : 'password'"
+        formControlName="password"
+        placeholder="Enter your password"
+      >
+
+      <button
+        type="button"
+        class="password-toggle"
+        (click)="togglePassword()"
+        [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+      >
+        {{ showPassword ? '🙈' : '👁️' }}
+      </button>
+
+    </div>
+
+    <div
+      class="error"
+      *ngIf="
+        loginForm.get('password')?.invalid &&
+        loginForm.get('password')?.touched
+      "
+    >
+
+      <span
+        *ngIf="
+          loginForm.get('password')?.errors?.['required']
+        "
+      >
+        Password is required.
+      </span>
+
+      <span
+        *ngIf="
+          loginForm.get('password')?.errors?.['minlength']
+        "
+      >
+        Password must be at least 6 characters.
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <!-- Login Error -->
+  <div
+    class="login-error"
+    *ngIf="loginError"
+  >
+    ⚠️ {{ loginError }}
+  </div>
+
+
+  <!-- Login Button -->
+  <button
+    type="submit"
+    class="login-button"
+    [disabled]="loginForm.invalid"
+  >
+    <span>🔐</span>
+    Sign In
+  </button>
+
+</form>
+
+
+<!-- Footer -->
+<div class="login-footer">
+
+  <span>🐾</span>
+
+  <p>
+    Welcome to the CatBook community
+  </p>
+
+  <span>🐾</span>
+
+</div>
+```
+
+  </div>
+
+</div>

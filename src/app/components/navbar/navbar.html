@@ -1,0 +1,77 @@
+<nav class="navbar">
+
+  <div class="navbar-container">
+
+    <!-- Logo -->
+    <a
+      class="logo"
+      routerLink="/posts"
+    >
+      <span class="logo-icon">🐱</span>
+
+      <span>
+        Cat<span>Book</span>
+      </span>
+    </a>
+
+
+    <!-- Navigation -->
+    <div class="nav-links">
+
+      <!-- Home -->
+      <a
+        routerLink="/posts"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <span>🏠</span>
+        Home
+      </a>
+
+
+      <!-- Posts -->
+      <a
+        routerLink="/posts"
+        routerLinkActive="active"
+      >
+        <span>📝</span>
+        Posts
+      </a>
+
+
+      <!-- Add Post -->
+      <a
+        class="add-post-link"
+        routerLink="/add-post"
+      >
+        <span>➕</span>
+        Add Post
+      </a>
+
+
+      <!-- Profile -->
+      <a
+        class="profile-link"
+        routerLink="/profile"
+        routerLinkActive="active"
+      >
+        <span>👤</span>
+        Profile
+      </a>
+
+
+      <!-- Logout -->
+      <button
+        class="logout-btn"
+        type="button"
+        (click)="logout()"
+      >
+        <span>↪</span>
+        Logout
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>

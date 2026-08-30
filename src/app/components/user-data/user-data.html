@@ -1,0 +1,23 @@
+<div
+  class="user-card"
+  *ngIf="user"
+>
+
+  <img
+    [src]="user.profileImage"
+    [alt]="user.name"
+  >
+
+  <div class="user-info">
+
+    <h2>
+      {{ user.name }}
+    </h2>
+
+    <p>
+      {{ user.email }}
+    </p>
+
+  </div>
+
+</div>

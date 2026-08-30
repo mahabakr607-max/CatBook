@@ -1,0 +1,222 @@
+<div class="profile-page">
+
+  <div class="profile-card" *ngIf="user">
+
+<div class="profile-cover">
+  <div class="cover-content">
+    <span>🐾</span>
+    <h2>Welcome to CatBook</h2>
+    <span>🐾</span>
+  </div>
+</div>
+
+<div class="profile-header">
+
+  <img
+    class="profile-image"
+    [src]="user.profileImage"
+    [alt]="user.name"
+  >
+
+  <div class="profile-info" *ngIf="!isEditing">
+
+    <h1>{{ user.name }}</h1>
+
+    <p>✉️ {{ user.email }}</p>
+
+    <span class="member-badge">
+      🐱 CatBook Member
+    </span>
+
+  </div>
+
+  <div class="profile-edit-form" *ngIf="isEditing">
+
+    <div class="form-group">
+      <label>Name</label>
+
+      <input
+        type="text"
+        [(ngModel)]="editName"
+        placeholder="Enter your name"
+      >
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+
+      <input
+        type="email"
+        [(ngModel)]="editEmail"
+        placeholder="Enter your email"
+      >
+    </div>
+
+    <div class="form-group">
+      <label>Profile Image URL</label>
+
+      <input
+        type="text"
+        [(ngModel)]="editImage"
+        placeholder="Paste image URL"
+      >
+    </div>
+
+    <div class="edit-actions">
+
+      <button
+        class="save-button"
+        type="button"
+        (click)="saveProfile()"
+      >
+        💾 Save Changes
+      </button>
+
+      <button
+        class="cancel-button"
+        type="button"
+        (click)="cancelEdit()"
+      >
+        ✕ Cancel
+      </button>
+
+    </div>
+
+  </div>
+
+  <button
+    *ngIf="!isEditing"
+    class="edit-button"
+    type="button"
+    (click)="editProfile()"
+  >
+    ✏️ Edit Profile
+  </button>
+
+</div>
+
+<div class="bio-section">
+
+  <span class="section-label">
+    ABOUT ME
+  </span>
+
+  <h2>
+    Cat Lover 🐱
+  </h2>
+
+  <p>
+    Sharing cute moments, funny cat stories,
+    and connecting with the CatBook community.
+  </p>
+
+</div>
+
+<div class="stats">
+
+  <div class="stat">
+    <strong>{{ postsCount }}</strong>
+    <span>Posts</span>
+  </div>
+
+  <div class="stat">
+    <strong>{{ likesCount }}</strong>
+    <span>Likes</span>
+  </div>
+
+  <div class="stat">
+    <strong>{{ commentsCount }}</strong>
+    <span>Comments</span>
+  </div>
+
+</div>
+
+<div class="activity">
+
+  <div class="activity-title">
+
+    <div>
+
+      <span class="section-label">
+        ACTIVITY
+      </span>
+
+      <h2>
+        My CatBook Activity
+      </h2>
+
+    </div>
+
+    <span class="paw-icon">🐾</span>
+
+  </div>
+
+  <div class="activity-grid">
+
+    <div class="activity-item">
+
+      <div class="activity-icon">
+        📝
+      </div>
+
+      <div>
+        <strong>{{ postsCount }}</strong>
+        <small>Posts shared</small>
+      </div>
+
+    </div>
+
+    <div class="activity-item">
+
+      <div class="activity-icon">
+        ❤️
+      </div>
+
+      <div>
+        <strong>{{ likesCount }}</strong>
+        <small>Likes received</small>
+      </div>
+
+    </div>
+
+    <div class="activity-item">
+
+      <div class="activity-icon">
+        💬
+      </div>
+
+      <div>
+        <strong>{{ commentsCount }}</strong>
+        <small>Comments</small>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+  </div>
+
+  <div
+    class="profile-loading"
+    *ngIf="!user"
+  >
+
+
+<div class="loading-icon">
+  🐱
+</div>
+
+<p>
+  Loading your profile...
+</p>
+
+
+  </div>
+
+</div>
+
+
+
